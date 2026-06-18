@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FormuILÁRIO</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <main class="main-container">
+        <div class="content-wrapper">
+            <div id="conteudo-app" class="app-content">
+                <div class="layout-grid">
+                    <div class="sidebar-col">
+
+                        <div class="form-card">
+                            <div class="form-header">
+                                <h2 id="form-titulo" class="form-title">Registrar Presença</h2>
+                                <button id="btn-cancelar" class="btn-cancelar" hidden>Cancelar Edição</button>
+                            </div>
+                        
+
+                            <form id="form-usuario" class="form-body">
+                                <input type="hidden" id="user-id" value="">
+                                <div class="form-group">
+                                    <label for="user-nome" class="form-label">Nome do Aluno <span class="required">*</span></label>
+                                    <input type="text" id="user-nome" class="form-control" placeholder="Ex: Maria das Graças" required>
+                                </div>
+
+
+
+                                <div class="form-group">
+                                    <label for="user-status" class="form-label">Turma
+                                        
+                                    </label>
+                                    <select id="user-status" class="form-control">
+                                        <option class="badge badge-turma "value="DS-1">1° DS</option>
+                                        <option class="badge badge-turma "value="2° DS">2° DS</option>
+                                        <option class="badge badge-turma "value="1° SJ">1° SJ</option>
+                                        <option class="badge badge-turma "value="2° SJ">2° SJ</option>
+                                        <option class="badge badge-turma "value="1° ST">1° ST</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" id="btn-salvar" class="btn-submit"><i class="fas fa-check"></i><span id="btn-salvar-text">Registrar Presença</span></button>
+                            </form>
+
+
+
+                        </div>
+                    </div>
+
+                    <div class="main-col">
+                        <div class="table-card">
+                            <div class="form-header">
+                                <h2 class="form-title">Presenças Registradas</h2>
+                                <button onclick="criartabelaEdutech()" class="btn-refresh">
+                                    <i class="fas fa-sync-alt"></i>Atualizar
+                                </button>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr class="table-head-row">
+                                            <th>ID</th>
+                                            <th>Aluno/Data</th>
+                                            <th>Turma</th>
+                                            <th class="text-center">Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tabela-corpo">
+                                        <tr>
+                                            <td colspan="4" class="empty-state">
+                                                <i class="fas fa-spinner fa-spin"></i>
+                                                <br>
+                                                Carregando Dados...
+                                            </td>
+                                        </tr>
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast-container"></div>
+
+    <script type="module" src="./script.js"></script>
+
+</body>
+</html>
